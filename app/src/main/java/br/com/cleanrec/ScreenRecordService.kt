@@ -217,7 +217,15 @@ class ScreenRecordService : Service() {
                         val buffer = codec.getOutputBuffer(index)
                         if (buffer != null && info.size > 0 && muxerStarted) {
                             buffer.position(info.offset); buffer.limit(info.offset + info.size)
-                            synchronized(muxerLock) { if (muxerStarted) muxer?.writeSampleData(videoTrack, buffer, info) }
+                            val sourcePtsUs = info.presentationTimeUs
+                            val basePtsUs = firstVideoPtsUs ?: sourcePtsUs.also { firstVideoPtsUs = it }
+                            val relativePtsUs = (sourcePtsUs - basePtsUs).coerceAtLeast(lastVideoPtsUs)
+                            lastVideoPtsUs = relativePtsUs
+                            // Do not pass the device-uptime timestamp through to MP4.
+                            val relativeInfo = MediaCodec.BufferInfo().apply {
+                                set(0, info.size, relativePtsUs, info.flags)
+                            }
+                            synchronized(muxerLock) { if (muxerStarted) muxer?.writeSampleData(videoTrack, buffer, relativeInfo) }
                         }
                         val eos = (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0
                         codec.releaseOutputBuffer(index, false)
