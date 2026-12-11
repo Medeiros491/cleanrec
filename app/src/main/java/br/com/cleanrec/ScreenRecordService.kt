@@ -56,6 +56,9 @@ class ScreenRecordService : Service() {
     private var audioOutputThread: Thread? = null
     private var width = 1280
     private var height = 720
+    // Normalize video presentation timestamps so MP4 starts at zero.
+    private var firstVideoPtsUs: Long? = null
+    private var lastVideoPtsUs: Long = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -71,6 +74,8 @@ class ScreenRecordService : Service() {
     }
 
     private fun startRecording(intent: Intent) {
+        firstVideoPtsUs = null
+        lastVideoPtsUs = 0L
         createNotificationChannel()
         val audioMode = intent.getIntExtra(EXTRA_AUDIO, 0)
         if (Build.VERSION.SDK_INT >= 29) {
