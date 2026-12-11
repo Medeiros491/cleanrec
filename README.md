@@ -34,3 +34,8 @@ Abra a pasta `CleanRec` no Android Studio, com JDK 17 e Android SDK Platform 35 
 A faixa de vídeo agora normaliza os timestamps do encoder tomando o primeiro frame gravado como tempo zero. Alguns dispositivos/encoders fornecem timestamps baseados no tempo desde a inicialização do aparelho; gravá-los diretamente no MP4 pode fazer um clipe curto aparecer com duração de muitas horas. A alteração corrige essa origem provável da duração incorreta.
 
 Esta correção ainda precisa ser compilada e testada no aparelho.
+
+
+### 0.2.2 — correção de compilação
+
+Declaradas e reinicializadas as variáveis usadas para normalizar os timestamps de vídeo (`firstVideoPtsUs` e `lastVideoPtsUs`). Esta alteração corrige as referências não resolvidas reportadas pelo Kotlin Compiler no GitHub Actions. A compilação ainda precisa ser executada no workflow para confirmação.
