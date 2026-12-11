@@ -1,0 +1,21 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent">
+ <LinearLayout android:orientation="vertical" android:padding="20dp"
+  android:layout_width="match_parent" android:layout_height="wrap_content">
+  <TextView android:text="CleanRec" android:textSize="28sp" android:textStyle="bold"
+   android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <TextView android:text="Gravação de tela leve" android:textSize="14sp"
+   android:layout_marginBottom="18dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <TextView android:text="Resolução" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <Spinner android:id="@+id/resolution" android:entries="@array/resolutions" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <TextView android:text="FPS" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <Spinner android:id="@+id/fps" android:entries="@array/fps_values" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <TextView android:text="Bitrate" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <Spinner android:id="@+id/bitrate" android:entries="@array/bitrates" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <TextView android:text="Áudio" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <Spinner android:id="@+id/audio" android:entries="@array/audio_modes" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <Button android:id="@+id/start" android:text="Iniciar gravação" android:layout_marginTop="22dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <Button android:id="@+id/stop" android:text="Parar gravação" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/status" android:text="Pronto para gravar" android:layout_marginTop="14dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+ </LinearLayout>
+</ScrollView>
