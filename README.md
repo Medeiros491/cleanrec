@@ -27,4 +27,10 @@ Abra a pasta `CleanRec` no Android Studio, com JDK 17 e Android SDK Platform 35 
 4. Faça uma gravação curta em um app/jogo que permita captura de áudio.
 5. Pare pela notificação e confira o MP4 em `Movies/CleanRec`.
 6. Se houver vídeo, mas não som apenas em um jogo específico, esse jogo pode estar bloqueando a captura interna.
-7. 
+
+
+## Correção 0.2.1 — duração do MP4
+
+A faixa de vídeo agora normaliza os timestamps do encoder tomando o primeiro frame gravado como tempo zero. Alguns dispositivos/encoders fornecem timestamps baseados no tempo desde a inicialização do aparelho; gravá-los diretamente no MP4 pode fazer um clipe curto aparecer com duração de muitas horas. A alteração corrige essa origem provável da duração incorreta.
+
+Esta correção ainda precisa ser compilada e testada no aparelho.
