@@ -1,0 +1,6 @@
+<resources>
+ <string-array name="resolutions"><item>720p</item><item>1080p</item></string-array>
+ <string-array name="fps_values"><item>30 FPS</item><item>60 FPS</item></string-array>
+ <string-array name="bitrates"><item>8 Mbps</item><item>10 Mbps</item><item>16 Mbps</item><item>24 Mbps</item></string-array>
+ <string-array name="audio_modes"><item>Desativado</item><item>Áudio interno</item><item>Microfone</item><item>Interno + microfone</item></string-array>
+</resources>
